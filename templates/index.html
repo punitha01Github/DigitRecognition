@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digit Recognition — CNN System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo-block">
+      <span class="logo-icon">⬡</span>
+      <div>
+        <h1 class="logo-title">DIGIT<span class="accent">·</span>NEURAL</h1>
+        <p class="logo-sub">CNN — Handwritten Recognition System v2.0</p>
+      </div>
+    </div>
+    <div class="status-bar">
+      <span class="dot active"></span>
+      <span id="model-status" class="status-text">SYSTEM ONLINE</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel draw-panel">
+      <div class="panel-header">
+        <span class="panel-label">INPUT CANVAS</span>
+        <div class="panel-actions">
+          <button id="clearBtn" class="btn-ghost">⟳ CLEAR</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="drawCanvas" width="280" height="280"></canvas>
+        <div class="canvas-hint" id="canvasHint">Draw a digit here</div>
+      </div>
+
+      <div class="brush-row">
+        <label class="brush-label">BRUSH SIZE</label>
+        <input type="range" id="brushSize" min="8" max="30" value="16" class="slider"/>
+        <span id="brushVal">16px</span>
+      </div>
+
+      <button id="predictBtn" class="btn-primary" disabled>
+        <span class="btn-text">ANALYZE DIGIT</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-header">
+        <span class="panel-label">PREDICTION OUTPUT</span>
+      </div>
+
+      <div class="result-display" id="resultDisplay">
+        <div class="result-idle">
+          <div class="idle-icon">?</div>
+          <p>Awaiting input...</p>
+        </div>
+      </div>
+
+      <div class="confidence-section" id="confidenceSection" style="display:none">
+        <div class="conf-header">CONFIDENCE MATRIX</div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>CNN · MNIST · TensorFlow · Flask</span>
+    <span class="sep">|</span>
+    <span>Handwritten Digit Recognition System</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
